@@ -1,0 +1,4 @@
+com\demo\order\Order.class
+com\demo\order\OrderApplication.class
+com\demo\order\OrderService.class
+com\demo\order\client\ProductClient.class

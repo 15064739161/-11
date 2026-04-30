@@ -1,0 +1,18 @@
+server:
+  port: 8082 # 这个服务在 8081 房间接待客人
+
+spring:
+  application:
+    name: user-service # 在 Nacos 电话簿里登记的名字叫什么
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848 # Nacos 电话簿的地址在哪
+  datasource:
+    # 记得改成你本地 MySQL 的账号密码。如果你的数据库叫 campus_db 就填 campus_db
+    url: jdbc:mysql://127.0.0.1:3306/campus_user?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 310325
+  jpa:
+    hibernate:
+      ddl-auto: update

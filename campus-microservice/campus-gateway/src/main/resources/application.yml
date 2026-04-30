@@ -1,0 +1,39 @@
+server:
+  port: 8079 # 对外暴露的总网关端口
+
+spring:
+
+  application:
+    name: campus-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848 # 连上你的 Nacos
+    gateway:
+      globalcors: # 👈 添加这个解决前后端分离的跨域问题
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        # 商品服务路由
+        - id: product-service-route
+          uri: lb://product-service
+          predicates:
+            - Path=/api/product/**
+        # 用户服务路由
+        - id: user-service-route
+          uri: lb://user-service
+          predicates:
+            - Path=/api/user/**
+        # 订单服务路由
+        - id: order-service-route
+          uri: lb://order-service
+          predicates:
+            - Path=/api/order/**
+        # 校园服务路由
+        - id: campus-service-route
+          uri: lb://campus-service
+          predicates:
+            - Path=/api/campus/**

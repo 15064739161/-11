@@ -1,0 +1,5 @@
+com\demo\product\Comment.class
+com\demo\product\ProductRepository.class
+com\demo\product\ProductApplication.class
+com\demo\product\CommentRepository.class
+com\demo\product\Product.class
